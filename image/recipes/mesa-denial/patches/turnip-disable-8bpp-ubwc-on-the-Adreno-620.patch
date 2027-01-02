@@ -1,13 +1,16 @@
 --- a/src/freedreno/common/freedreno_devices.py
 +++ b/src/freedreno/common/freedreno_devices.py
-@@ -381,8 +381,9 @@
+@@ -400,12 +400,13 @@
+         GPUId(620),
      ], A6xxGPUInfo(
          CHIP.A6XX,
          [a6xx_base, a6xx_gen1, GPUProps(draw_auto_stale_stride_quirk = False,
                                           predicated_binning_quirk = False,
--                                         a620_sync_quirk = True)],
-+                                         a620_sync_quirk = True,
-+                                         has_8bpp_ubwc = False)],
-         num_ccu = 1,
-         tile_align_w = 32,
-         tile_align_h = 16,
+                                          a620_sync_quirk = True,
++                                         has_8bpp_ubwc = False,
+                                          # 64 like the A650, which the
+                                          # downstream driver groups it with.
+                                          # At the A630's 96, shaders of 33-48
+                                          # registers ran as 128-thread waves
+                                          # and hung the GPU.
+                                          reg_size_vec4 = 64)],

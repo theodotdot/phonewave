@@ -432,7 +432,7 @@ last.
 | Display | works | 2026-12-27, 7.4.0-devices41-redfin, user | Samsung S6E3HC2, 1080x2340 at 90 Hz; HBM and dimming follow the stock mapping; Denial status bar and island clear the corner camera hole |
 | Brightness | works | 2026-12-20, 7.3.7-devices20-redfin, user | DSI backlight 0-1023; HBM range and quick settings transitions verified |
 | Wake from screen off | partial | 2026-12-27, 7.4.0-devices41-redfin, user | Power key and fingerprint wake clean; S6SY79X double-tap wake works with two fingers or a fingernail but not a finger pad because of the loose display/flex contact |
-| GPU | works | 2026-12-27, 7.4.0-devices41-redfin, probe | Adreno 620; Turnip with the A620 Mesa sync and 8bpp UBWC quirks; Denial 0.7.12 runs GLES (`DENIAL_NO_VULKAN=1`) because its Vulkan stagecraft path still faults on this A620; 0 GPU faults in GLES |
+| GPU | works | 2027-01-02, 7.4.0+ #9, probe | Adreno 620: Turnip with the 64-vec4 register file, 4096 fibers per SP, shader sync and 8bpp UBWC fixes. No GPU faults in Vulkan startup, Settings, Glass shade pulls or display wake |
 | Touch | works | 2026-12-21, 7.3.7-devices33-redfin, probe | S6SY79X SPI multitouch; palm and grip touches report as `MT_TOOL_PALM` |
 | Keys | works | 2026-12-16, 7.3.7+, probe | Power and volume keys |
 | Haptics | works | 2026-12-19, camera follow-up, probe | TI DRV2624 with stock LRA tuning; `drv2624:haptics` force feedback |
@@ -463,7 +463,7 @@ last.
 | Fingerprint | works | 2026-12-21, 7.3.7-devices33-redfin, user | FPC1020 through its trusted application over QSEECOM; enroll, reboot and unlock work |
 | Suspend | works | 2026-12-27, 7.4.0-devices41-redfin, probe | s2idle with PMIC RTC and Bluetooth RX wake; touch suspend/resume and charger/wireless work quiesced; long soak untested |
 | Cooling | partial | 2026-12-17, charging follow-ups, probe | SoC, skin, charger, modem and Wi-Fi zones read; charger and wireless cooling verified by thermal emulation; load throttling untested |
-| Denial | works | 2026-12-27, 7.4.0-devices41-redfin, user | Denial 0.7.12 GLES (`DENIAL_NO_VULKAN=1`), 90 Hz; corner camera hole/insets, quick settings blur and wake/unlock verified; fingerprint success ring can flash red |
+| Denial | works | 2027-01-02, 7.4.0+ #9, probe | Denial 0.7.16, Stagecraft and Impeller Vulkan at 90 Hz. Glass quick settings can still miss frame deadlines. Earlier testing verified camera insets and wake/unlock; fingerprint success ring can flash red |
 | Native apps | partial | 2026-12-27, 7.4.0-devices41-redfin, user | Settings and Vector5 used; Camera, Gallery and the rest of the Denial app set installed, not all individually retested |
 | Android apps | partial | 2026-12-27, 7.4.0-devices41-redfin, probe | Droidloom cell runs; interactive Android app testing not repeated on boot-41g |
 

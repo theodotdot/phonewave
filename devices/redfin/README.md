@@ -216,14 +216,17 @@ To test: boot with the tail and the `fingerprint-phonewave` package, then
 
 ## Denial
 
-The image installs Denial 0.7.12 and its apps. On redfin it runs the Impeller
-GLES path (`DENIAL_NO_VULKAN=1` in
-`rootfs/etc/systemd/system/denial.service.d/50-redfin.conf`): the 0.7.12
-Vulkan stagecraft path still faults on the Adreno 620. The shell runs at
-90 Hz, uses `front-camera.json` for the corner hole and derived top inset,
-and was verified with speakers, camera cutout, quick settings blur and
-wake/unlock on boot-41g. The fingerprint success ring can briefly flash red
-while the ring is leaving.
+Denial uses Stagecraft and Impeller Vulkan at 90 Hz. Keep the A620
+register file and fiber count fixes together with the shader sync and
+8bpp UBWC workarounds in `mesa-denial`. With the old register limit,
+Denial 0.7.16 could hang the GPU at startup even with the sync workaround.
+For an older Turnip without these fixes, set `DENIAL_NO_VULKAN=1` in a
+`denial.service` drop-in to use GLES instead.
+
+On the Pixel 5, Settings, Glass quick settings and display wake ran without
+GPU faults. Some Glass pulls still missed frame deadlines. The shell uses
+`front-camera.json` for the corner hole and derived top inset. The
+fingerprint success ring can briefly flash red while the ring is leaving.
 
 ## Notes
 

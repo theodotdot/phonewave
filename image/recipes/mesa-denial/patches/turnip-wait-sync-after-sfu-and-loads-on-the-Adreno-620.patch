@@ -1,6 +1,6 @@
 --- a/src/freedreno/common/freedreno_dev_info.h
 +++ b/src/freedreno/common/freedreno_dev_info.h
-@@ -508,6 +508,14 @@
+@@ -533,6 +533,14 @@
  
        /* On a750+ SUBPASS_FENCE also implicitly does CCU_RESOLVE_CLEAN */
        bool subpass_fence_cleans_resolve;
@@ -17,16 +17,18 @@
  #define FD_QUIRK(info, name) (info)->quirks.name
 --- a/src/freedreno/common/freedreno_devices.py
 +++ b/src/freedreno/common/freedreno_devices.py
-@@ -381,7 +381,8 @@
+@@ -400,10 +400,11 @@
+         GPUId(620),
      ], A6xxGPUInfo(
          CHIP.A6XX,
          [a6xx_base, a6xx_gen1, GPUProps(draw_auto_stale_stride_quirk = False,
--                                         predicated_binning_quirk = False)],
-+                                         predicated_binning_quirk = False,
-+                                         a620_sync_quirk = True)],
-         num_ccu = 1,
-         tile_align_w = 32,
-         tile_align_h = 16,
+                                          predicated_binning_quirk = False,
++                                         a620_sync_quirk = True,
+                                          # 64 like the A650, which the
+                                          # downstream driver groups it with.
+                                          # At the A630's 96, shaders of 33-48
+                                          # registers ran as 128-thread waves
+                                          # and hung the GPU.
 --- a/src/freedreno/ir3/ir3_legalize.c
 +++ b/src/freedreno/ir3/ir3_legalize.c
 @@ -2655,6 +2655,11 @@
